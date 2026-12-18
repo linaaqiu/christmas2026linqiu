@@ -2193,10 +2193,38 @@
      * 🚀 页面初始化
      * =========================================================================
      */
+    // 后台静默预加载盲盒小猫图与圣诞树照片
+    function preloadStageImages() {
+      const urls = [];
+
+      // 1. 预加载所有盲盒小猫图片 (./gift1.jpg ~ ./gift5.jpg)
+      GIFT_BOX_STYLES.forEach((_, idx) => {
+        urls.push(`./gift${idx + 1}.jpg`);
+      });
+
+      // 2. 顺带预加载圣诞树照片墙图片
+      if (Array.isArray(CONFIG.photos)) {
+        CONFIG.photos.forEach((p) => {
+          if (p && p.imageUrl && p.imageUrl.trim() !== '') {
+            urls.push(p.imageUrl.trim());
+          }
+        });
+      }
+
+      // 存入全局数组防止被浏览器回收，确保图片在后台完整下载进缓存
+      window.__preloadedImages = urls.map((url) => {
+        const img = new Image();
+        img.src = url;
+        return img;
+      });
+    }
+
     window.onload = function () {
       initSnowCanvas();
       FallingChatsFX.init();
       initStage1();
+      // 延迟 0.6 秒在后台悄悄预加载后续图片，既不卡开场，切到盲盒时又能秒开
+      setTimeout(preloadStageImages, 600);
     };
   </script>
 </body>
