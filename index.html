@@ -1006,7 +1006,7 @@
       </button>
 
       <!-- 照片展示区 -->
-      <div id="lightbox-image-wrap" class="w-full aspect-[4/3] rounded-xl overflow-hidden mb-4 bg-stone-200 flex items-center justify-center shadow-inner">
+      <div id="lightbox-image-wrap" max-h-[56vh] rounded-xl overflow-hidden mb-4 bg-stone-200 flex items-center justify-center shadow-inner">
         <!-- JS 动态填充高清照片或插画 -->
       </div>
 
@@ -1060,72 +1060,72 @@
       //    把照片和本 HTML 放在同一个文件夹，将 imageUrl: '' 改为 imageUrl: './photo1.jpg' 即可。
       photos: [
         {
-          imageUrl: '',
-          date: '2026.02.14',
-          caption: '第一次认真记下你的笑脸，那一刻突然觉得，原来心动真的会有声音。',
+          imageUrl: './photo1.jpg',
+          date: '缘起，那个下午的再见',
+          caption: '第一次认真记下你的笑脸，原来心动真的会有声音。',
           bg: 'linear-gradient(135deg, #2b1d3d 0%, #7a2e4d 100%)',
           emoji: '✨'
         },
         {
-          imageUrl: '',
-          date: '2026.03.21',
-          caption: '春风吹过樱花树下，你回头看我的时候，整条街的风景都成了你的背景。',
+          imageUrl: './photo2.jpg',
+          date: '2026.11.14',
+          caption: '喜欢的人，近在咫尺',
           bg: 'linear-gradient(135deg, #3b2d52 0%, #c86b85 100%)',
           emoji: '🌸'
         },
         {
-          imageUrl: '',
-          date: '2026.04.18',
-          caption: '一起喝的第一杯热拿铁，你把拉花拍了半天，却不知道我一直在偷偷拍你。',
+          imageUrl: './photo3.jpg',
+          date: '我们的那些约定',
+          caption: '一起过圣诞，一起去城隍庙，一起去看海，一起去看雪，一起回郑大......',
           bg: 'linear-gradient(135deg, #4b2e20 0%, #a6714d 100%)',
           emoji: '☕'
         },
         {
-          imageUrl: '',
-          date: '2026.05.20',
-          caption: '傍晚的橘子海落日很美，但和你并肩散步吹晚风的感觉，比落日更温柔。',
+          imageUrl: './photo4.jpg',
+          date: '想见你',
+          caption: '“想见你 只想见你 未来过去 我只想见你”',
           bg: 'linear-gradient(135deg, #4a1c40 0%, #d45d4c 60%, #f2a65a 100%)',
           emoji: '🌅'
         },
         {
-          imageUrl: '',
-          date: '2026.06.28',
-          caption: '突如其来的夏日阵雨，我们躲在便利店屋檐下分吃一根冰淇淋，笑得像小孩。',
+          imageUrl: './photo5.jpg',
+          date: '第一次约会',
+          caption: '逛留园，山塘街，牵手与拥吻，还有心跳加速的我',
           bg: 'linear-gradient(135deg, #133b5c 0%, #3a7ca5 100%)',
           emoji: '☔'
         },
         {
-          imageUrl: '',
-          date: '2026.08.10',
-          caption: '夏夜的游乐园烟花在头顶炸开，我许的愿望很简单：希望以后每年都有你。',
+          imageUrl: './photo6.jpg',
+          date: '交换美好',
+          caption: '平凡的生活里总能收到小惊喜',
           bg: 'linear-gradient(135deg, #141e30 0%, #4b3869 100%)',
           emoji: '🎆'
         },
         {
-          imageUrl: '',
-          date: '2026.09.19',
-          caption: '秋天的第一杯热奶茶，你把最甜的第一口递给我，甜到了心里。',
+          imageUrl: './photo7.jpg',
+          date: '快乐时光',
+          caption: '一起吃好吃的，漫步看枫叶，一起玩小游戏，觉得每一刻都很甜',
           bg: 'linear-gradient(135deg, #5c3a21 0%, #b8834d 100%)',
           emoji: '🧋'
         },
         {
-          imageUrl: '',
-          date: '2026.10.25',
-          caption: '踩着满地金黄的银杏叶，听你絮絮叨叨讲着日常小事，觉得平凡也很闪光。',
+          imageUrl: './photo8.jpg',
+          date: '幸福时刻',
+          caption: '和秋秋一起拍了好看的照片，超幸福的',
           bg: 'linear-gradient(135deg, #6b4423 0%, #d9a75a 100%)',
           emoji: '🍂'
         },
         {
-          imageUrl: '',
-          date: '2026.11.22',
-          caption: '降温的第一天，我们围着同一条围巾走过灯火通明的街口，一点也不觉得冷。',
+          imageUrl: './photo9.jpg',
+          date: '浪漫回忆',
+          caption: '一起在圣诞树下看飘雪，有人陪的感觉真的好温暖',
           bg: 'linear-gradient(135deg, #1b3a4b 0%, #4d6a6d 100%)',
           emoji: '🧣'
         },
         {
-          imageUrl: '',
-          date: '2026.12.25',
-          caption: '终于迎来了我们的圣诞节，这棵挂满回忆的圣诞树，是我送给你的第一份礼物。',
+          imageUrl: './photo10.jpg',
+          date: '过圣诞啦🎄',
+          caption: '圣诞树上的每一张照片，都是我偷偷珍藏的心动瞬间。我把这棵挂满回忆的圣诞树种在这里，等你来点亮它',
           bg: 'linear-gradient(135deg, #0c3b2e 0%, #8f1d27 100%)',
           emoji: '🎄'
         }
@@ -1138,14 +1138,23 @@
       //     留空 imageUrl 时，会自动显示精致的半透明模拟聊天气泡卡片，方便先预览效果！
       fallingChats: {
         enabled: true,      // 默认是否开启聊天截图飘雪
-        maxCount: 7,       // 同屏最多同时飘落的截图数量（建议 8~12，手机端丝滑不卡顿）
+        maxCount: 8,       // 同屏最多同时飘落的截图数量（建议 8~12，手机端丝滑不卡顿）
         opacity: 0.42,      // 背景半透明度（0.3~0.55 最佳，既有氛围又不抢圣诞树视觉）
         speedMin: 18,       // 最快下落时长（秒）
         speedMax: 28,       // 最慢下落时长（秒）
         items: [
           './chat1.jpg',
           './chat2.jpg',
-          './chat3.jpg'
+          './chat3.jpg',
+          './chat4.jpg',
+          './chat5.jpg',
+          './chat6.jpg',
+          './chat7.jpg',
+          './chat8.jpg',
+          './chat9.jpg',
+          './chat10.jpg',
+          './chat11.jpg',
+          './chat12.jpg'
         ]
       },
 
@@ -1169,40 +1178,35 @@
       gifts: [
         {
           icon: '🎁',
-          name: '专属圣诞神秘大礼',
-          desc: '我已经提前为你准备好了实体惊喜！现在抬头看看我，或者见面时亲手拆开它吧。',
+          name: '卷毛小企鹅玩偶',
+          desc: '一只毛茸茸的卷毛小企鹅，希望宝宝抱着它的时候，能想起我抱着你时的温暖。',
           code: 'XMAS-2026-LOVE'
         },
         {
-          icon: '🍽️',
-          name: '随时兑换一顿大餐',
-          desc: '火锅、日料、西餐还是你最爱的那家甜品店？地点你挑，菜单你点，我来负责买单和陪你吃光！',
+          icon: '🧣',
+          name: '暖暖围巾',
+          desc: '让它替我裹着宝宝吧，冬天出门时就像我在你身边一样温暖。',
           code: 'DINNER-VIP-1225'
         },
         {
           icon: '👑',
           name: '无条件听你话券',
-          desc: '持此券者在今天享有最高指挥权，不许反驳、不许敷衍，你说往东我绝不往西！',
+          desc: '使用此券者享有最高指挥权，不许反驳、不许敷衍，你说往东我绝不往西！',
           code: 'YES-DEAR-999'
         },
         {
-          icon: '💆',
-          name: '专属肩颈按摩30分钟',
-          desc: '疲惫一键清零服务！随时召唤我为你提供 30 分钟轻重适中的专属肩颈放松按摩。',
+          icon: '🎄',
+          name: '圣诞老人的糖果',
+          desc: '圣诞老人向我打听了秋秋喜欢吃的薄荷糖，偷偷给你准备了一整袋',
           code: 'RELAX-30MIN'
         },
         {
-          icon: '🎬',
-          name: '牵手看一场午夜电影',
-          desc: '爆米花、热可可和我的左手已就位，挑一部你想看的电影，我们一起待在暗暗的影厅里。',
+          icon: '🪄',
+          name: '一个小小的魔术表演',
+          desc: '小杨将为你展示一场神奇的魔术表演，不要拆穿我就好~',
           code: 'MOVIE-NIGHT-520'
         },
-        {
-          icon: '🧋',
-          name: '冬日热奶茶无限续杯券',
-          desc: '整个冬天想喝热奶茶、热拿铁或热红酒的时候，随时发消息，我立刻给你安排上！',
-          code: 'WARM-TEA-2026'
-        }
+
       ],
 
       // 6. 隐藏亲亲彩蛋文案配置
@@ -1773,11 +1777,14 @@
       `;
 
       if (photo.imageUrl && photo.imageUrl.trim() !== '') {
+        const imgClass = isThumb
+          ? 'w-full h-full object-cover'
+          : 'block mx-auto max-w-full max-h-[56vh] w-auto h-auto object-contain rounded-lg';
         return `
           <img
             src="${photo.imageUrl}"
             alt="${photo.date}"
-            class="w-full h-full object-cover"
+            class="${imgClass}"
             onerror="this.outerHTML = decodeURIComponent('${encodeURIComponent(fallbackHTML)}')"
           />
         `;
@@ -2027,7 +2034,7 @@
       } else {
         collectionBadge.classList.add('hidden');
         collectionBadge.classList.remove('flex');
-        subtitleEl.textContent = '圣诞老人偷偷放了 3 个专属礼盒，挑一个最有眼缘的拆开吧 ✨';
+        subtitleEl.textContent = '圣诞老人偷偷放了5个专属礼盒，挑一个最有眼缘的拆开吧 ✨';
       }
 
       GIFT_BOX_STYLES.forEach((style, idx) => {
