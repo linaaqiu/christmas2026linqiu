@@ -1068,7 +1068,7 @@
         },
         {
           imageUrl: './photo2.jpg',
-          date: '2026.11.14',
+          date: '在一起啦',
           caption: '喜欢的人，近在咫尺',
           bg: 'linear-gradient(135deg, #3b2d52 0%, #c86b85 100%)',
           emoji: '🌸'
@@ -1297,15 +1297,24 @@
         updateMusicUI();
       }
 
+      // 提前缓冲自定义 MP3，避免点开信封时等待或超时
+      function preload() {
+        if (CONFIG.bgmUrl && CONFIG.bgmUrl.trim() !== '' && !htmlAudio) {
+          try {
+            htmlAudio = new Audio(CONFIG.bgmUrl.trim());
+            htmlAudio.preload = 'auto';
+            htmlAudio.loop = true;
+            htmlAudio.volume = 0.75;
+            htmlAudio.load();
+          } catch (e) {}
+        }
+      }
+
       function play() {
         if (isPlaying) return;
         if (CONFIG.bgmUrl && CONFIG.bgmUrl.trim() !== '') {
           try {
-            if (!htmlAudio) {
-              htmlAudio = new Audio(CONFIG.bgmUrl.trim());
-              htmlAudio.loop = true;
-              htmlAudio.volume = 0.75;
-            }
+            if (!htmlAudio) preload();
             const p = htmlAudio.play();
             if (p !== undefined) {
               p.then(() => {
@@ -1364,7 +1373,7 @@
         }
       }
 
-      return { play, pause, toggle, playSparkleChime, playKissChime };
+      return { preload, play, pause, toggle, playSparkleChime, playKissChime };
     })();
 
     /**
@@ -2200,16 +2209,11 @@
      * 🚀 页面初始化
      * =========================================================================
      */
-    // 后台静默预加载盲盒小猫图与圣诞树照片
+    // 后台静默预加载：优先加载第 2 关圣诞树照片，再加载第 4 关盲盒小猫图
     function preloadStageImages() {
       const urls = [];
 
-      // 1. 预加载所有盲盒小猫图片 (./gift1.jpg ~ ./gift5.jpg)
-      GIFT_BOX_STYLES.forEach((_, idx) => {
-        urls.push(`./gift${idx + 1}.jpg`);
-      });
-
-      // 2. 顺带预加载圣诞树照片墙图片
+      // 1. 最高优先级：圣诞树照片墙图片
       if (Array.isArray(CONFIG.photos)) {
         CONFIG.photos.forEach((p) => {
           if (p && p.imageUrl && p.imageUrl.trim() !== '') {
@@ -2218,7 +2222,11 @@
         });
       }
 
-      // 存入全局数组防止被浏览器回收，确保图片在后台完整下载进缓存
+      // 2. 次优先级：盲盒小猫图片 (./gift1.jpg ~ ./gift5.jpg)
+      GIFT_BOX_STYLES.forEach((_, idx) => {
+        urls.push(`./gift${idx + 1}.jpg`);
+      });
+
       window.__preloadedImages = urls.map((url) => {
         const img = new Image();
         img.src = url;
@@ -2230,8 +2238,9 @@
       initSnowCanvas();
       FallingChatsFX.init();
       initStage1();
-      // 延迟 0.6 秒在后台悄悄预加载后续图片，既不卡开场，切到盲盒时又能秒开
-      setTimeout(preloadStageImages, 600);
+      // 打开信封封面时立即在后台悄悄缓冲音乐，0.2 秒后优先预加载圣诞树照片
+      AudioEngine.preload();
+      setTimeout(preloadStageImages, 200);
     };
   </script>
 </body>
