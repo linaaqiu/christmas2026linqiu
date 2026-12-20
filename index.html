@@ -2209,10 +2209,11 @@
      * =========================================================================
      */
     // 后台静默预加载：优先加载第 2 关圣诞树照片，再加载第 4 关盲盒小猫图
-   function preloadStageImages() {
+  // 排队预加载：每次最多同时下 2 张，不和音乐抢网速，断网失败自动重试
+    function preloadStageImages() {
       const urls = [];
 
-      // 1. 最高优先级：阶段 2 圣诞树照片墙图片
+      // 1. 优先：圣诞树照片墙
       if (Array.isArray(CONFIG.photos)) {
         CONFIG.photos.forEach((p) => {
           if (p && p.imageUrl && p.imageUrl.trim() !== '') {
@@ -2221,7 +2222,7 @@
         });
       }
 
-      // 2. 紧接着预加载：阶段 2 背景飘雪聊天截图
+      // 2. 其次：背景飘雪聊天截图
       if (CONFIG.fallingChats && Array.isArray(CONFIG.fallingChats.items)) {
         CONFIG.fallingChats.items.forEach((item) => {
           const url = typeof item === 'string' ? item : item && item.imageUrl;
@@ -2231,26 +2232,51 @@
         });
       }
 
-      // 3. 次优先级：阶段 4 盲盒小猫图片 (./gift1.jpg ~ ./gift5.jpg)
+      // 3. 最后：盲盒小猫图片
       GIFT_BOX_STYLES.forEach((_, idx) => {
         urls.push(`./gift${idx + 1}.jpg`);
       });
 
-      window.__preloadedImages = urls.map((url) => {
-        const img = new Image();
-        img.src = url;
-        return img;
-      });
+      const queue = [...new Set(urls)];
+      window.__preloadedImages = [];
+      let cursor = 0;
+
+      function loadNext() {
+        if (cursor >= queue.length) return;
+        const url = queue[cursor++];
+        let retries = 0;
+
+        function tryLoad() {
+          const img = new Image();
+          img.onload = () => loadNext();
+          img.onerror = () => {
+            if (retries < 2) {
+              retries++;
+              setTimeout(tryLoad, 800);
+            } else {
+              loadNext();
+            }
+          };
+          img.src = url;
+          window.__preloadedImages.push(img);
+        }
+        tryLoad();
+      }
+
+      // 只开 2 条小通道排着队下载，绝不把音乐挤卡
+      loadNext();
+      loadNext();
     }
 
-    window.onload = function () {
+    // 改用 DOMContentLoaded：不等外部超时，页面一打开瞬间启动
+    document.addEventListener('DOMContentLoaded', function () {
       initSnowCanvas();
       FallingChatsFX.init();
       initStage1();
-      // 打开信封封面时立即在后台悄悄缓冲音乐，0.2 秒后优先预加载圣诞树照片
+      // 先让音乐独占网速缓冲 1.5 秒，再开始排队下图片
       AudioEngine.preload();
-      setTimeout(preloadStageImages, 200);
-    };
+      setTimeout(preloadStageImages, 1500);
+    });
   </script>
 </body>
 </html>
