@@ -1557,7 +1557,6 @@
               src="${item.imageUrl.trim()}"
               alt="日常聊天回忆"
               class="falling-chat-img"
-              loading="lazy"
               onerror="this.outerHTML = decodeURIComponent('${encodeURIComponent(mockHTML)}')"
             />
           `;
@@ -2210,10 +2209,10 @@
      * =========================================================================
      */
     // 后台静默预加载：优先加载第 2 关圣诞树照片，再加载第 4 关盲盒小猫图
-    function preloadStageImages() {
+   function preloadStageImages() {
       const urls = [];
 
-      // 1. 最高优先级：圣诞树照片墙图片
+      // 1. 最高优先级：阶段 2 圣诞树照片墙图片
       if (Array.isArray(CONFIG.photos)) {
         CONFIG.photos.forEach((p) => {
           if (p && p.imageUrl && p.imageUrl.trim() !== '') {
@@ -2222,7 +2221,17 @@
         });
       }
 
-      // 2. 次优先级：盲盒小猫图片 (./gift1.jpg ~ ./gift5.jpg)
+      // 2. 紧接着预加载：阶段 2 背景飘雪聊天截图
+      if (CONFIG.fallingChats && Array.isArray(CONFIG.fallingChats.items)) {
+        CONFIG.fallingChats.items.forEach((item) => {
+          const url = typeof item === 'string' ? item : item && item.imageUrl;
+          if (url && url.trim() !== '') {
+            urls.push(url.trim());
+          }
+        });
+      }
+
+      // 3. 次优先级：阶段 4 盲盒小猫图片 (./gift1.jpg ~ ./gift5.jpg)
       GIFT_BOX_STYLES.forEach((_, idx) => {
         urls.push(`./gift${idx + 1}.jpg`);
       });
